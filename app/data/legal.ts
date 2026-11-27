@@ -80,7 +80,7 @@ export const legalPages: Record<string, LegalPage> = {
       },
       {
         heading: 'Cancellations and rescheduling',
-        content: `We require a minimum of 24 hours notice to cancel or reschedule an appointment. Cancellations made with less than 24 hours notice, or failure to attend without notice (no-show), may result in a cancellation fee of up to 100% of the treatment cost.\n\nWe understand that emergencies happen. Cancellation fees are applied at our discretion and we will always try to be fair and reasonable.`,
+        content: `We require a minimum of 24 hours notice to cancel or reschedule an appointment. Cancellations made with less than 24 hours notice, or failure to attend without notice (no-show), may result in a cancellation fee of up to 100% of the treatment cost.\n\nIf you need to cancel your appointment with less than 24 hours' notice, please call us on 0776 5555 078. If you can't get through, please send us a text so we can release your slot as soon as possible. If we're able to refill it, we may be able to reduce your cancellation fee.\n\nWe understand that emergencies happen. Cancellation fees are applied at our discretion and we will always try to be fair and reasonable.`,
       },
       {
         heading: 'Late arrivals',
