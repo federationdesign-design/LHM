@@ -15,9 +15,43 @@ import { corporateTestimonials } from './components/Testimonials/corporate-testi
 import Breadcrumbs from './components/Breadcrumbs/Breadcrumbs';
 
 // ── BOOKING WIDGET ────────────────────────────────────────────────────────────
-function BookingWidget({ providerId }: { providerId: string }) {
+function BookingChooser({ locations, treatments }: { locations: { name: string; providerId: string }[]; treatments: { name: string; serviceId: string }[] }) {
+  const [selected, setSelected] = useState<{ providerId: string; serviceId: string } | null>(null);
+  const options = treatments.flatMap((t) =>
+    locations.map((l) => ({ key: `${t.serviceId}-${l.providerId}`, treatment: t.name, location: l.name, providerId: l.providerId, serviceId: t.serviceId }))
+  );
+  return (
+    <div style={{ width: '100%' }}>
+      <h2 style={{ fontSize: '1.5rem', fontWeight: 600, color: '#ffffff', marginBottom: 16, textAlign: 'center' }}>Choose a treatment and location</h2>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, maxWidth: 560, margin: selected ? '0 auto 24px' : '0 auto' }}>
+        {options.map((o) => {
+          const isSel = selected?.providerId === o.providerId && selected?.serviceId === o.serviceId;
+          return (
+            <button
+              key={o.key}
+              type="button"
+              onClick={() => setSelected({ providerId: o.providerId, serviceId: o.serviceId })}
+              style={{ fontSize: '0.86rem', fontWeight: 300, color: isSel ? '#0a0908' : '#ffffff', background: isSel ? '#ffffff' : 'transparent', border: '1px solid #ffffff', padding: '14px 18px', letterSpacing: '0.03em', cursor: 'pointer', transition: 'all 0.2s ease', borderRadius: 2, textAlign: 'center' }}
+            >
+              {o.treatment}
+              <span style={{ display: 'block', fontSize: '0.72rem', opacity: isSel ? 0.6 : 0.55, marginTop: 3 }}>{o.location}</span>
+            </button>
+          );
+        })}
+      </div>
+      {!selected && (
+        <p style={{ fontSize: '0.9rem', fontWeight: 300, color: '#ffffff', opacity: 0.6, textAlign: 'center', marginTop: 16 }}>
+          Please select a treatment and location to book.
+        </p>
+      )}
+      {selected && <BookingWidget key={`${selected.providerId}-${selected.serviceId}`} providerId={selected.providerId} serviceId={selected.serviceId} />}
+    </div>
+  );
+}
+
+function BookingWidget({ providerId, serviceId }: { providerId: string; serviceId?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const widgetId = `sbw_provider_${providerId}`;
+  const widgetId = `sbw_provider_${providerId}_${serviceId || 'all'}`;
 
   useEffect(() => {
     const existing = document.querySelector(`script[data-provider="${providerId}"]`);
@@ -56,14 +90,14 @@ function BookingWidget({ providerId }: { providerId: string }) {
             sb_available: '#2cd12c',
           },
           timeline: 'modern', datepicker: 'inline_datepicker', is_rtl: false,
-          app_config: { clear_session: 0, allow_switch_to_ada: 0, predefined: { provider: providerId } },
+          app_config: { clear_session: 0, allow_switch_to_ada: 0, predefined: { provider: providerId, ...(serviceId ? { service: serviceId } : {}) } },
           container_id: widgetId,
         });
       }
     };
     document.head.appendChild(script);
     return () => { if (document.head.contains(script)) document.head.removeChild(script); };
-  }, [providerId, widgetId]);
+  }, [providerId, serviceId, widgetId]);
 
   return <div id={widgetId} ref={containerRef} style={{ width: '100%' }} />;
 }
@@ -193,7 +227,9 @@ export default function TeamClient({ member, variant = 'private' }: { member: Te
         {/* BOOKING WIDGET - hidden for team members without a widget ID, and on corporate variant */}
         {!isCorp && member.widgetProviderId && (
           <div id="booking-widget" className={styles.widgetWrapper} style={{ marginTop: 0 }}>
-            {member.secondWidgetProviderId
+            {member.treatmentOptions && member.locations
+              ? <BookingChooser locations={member.locations} treatments={member.treatmentOptions} />
+              : member.secondWidgetProviderId
               ? <LocationToggleWidget providerId={member.widgetProviderId} secondProviderId={member.secondWidgetProviderId} />
               : <BookingWidget providerId={member.widgetProviderId} />}
           </div>

@@ -13,6 +13,8 @@ export interface TeamMember {
   profilePhoto: string;
   widgetProviderId: string;
   secondWidgetProviderId?: string;
+  locations?: { name: string; providerId: string }[];
+  treatmentOptions?: { name: string; serviceId: string }[];
   metaTitle: string;
   metaDescription: string;
   canonicalUrl: string;
@@ -36,6 +38,14 @@ export const team: Record<string, TeamMember> = {
     profilePhoto: '/saphia-profile-img.jpg',
     widgetProviderId: '21',
     secondWidgetProviderId: '29',
+    locations: [
+      { name: 'Thoday Street', providerId: '21' },
+      { name: 'Cromwell Road', providerId: '29' },
+    ],
+    treatmentOptions: [
+      { name: 'Deep Tissue Massage', serviceId: '5' },
+      { name: 'Sports Massage', serviceId: '13' },
+    ],
     metaTitle: 'Saphia | Massage Therapist | Lucy Hall Massage Therapy Cambridge',
     metaDescription: 'Book a massage with Saphia at Lucy Hall Massage Therapy in Cambridge. Specialist in deep tissue and sports massage. Book online in 2 minutes.',
     canonicalUrl: 'https://www.lucyhallmassage.com/team/saphia/',
