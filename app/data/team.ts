@@ -35,6 +35,7 @@ export const team: Record<string, TeamMember> = {
     heroDesktop: '/saphia-hero-img.jpg',
     profilePhoto: '/saphia-profile-img.jpg',
     widgetProviderId: '21',
+    secondWidgetProviderId: '29',
     metaTitle: 'Saphia | Massage Therapist | Lucy Hall Massage Therapy Cambridge',
     metaDescription: 'Book a massage with Saphia at Lucy Hall Massage Therapy in Cambridge. Specialist in deep tissue and sports massage. Book online in 2 minutes.',
     canonicalUrl: 'https://www.lucyhallmassage.com/team/saphia/',
