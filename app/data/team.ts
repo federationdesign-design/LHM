@@ -36,11 +36,11 @@ export const team: Record<string, TeamMember> = {
     heroMobile: '/saphia-hero-img.jpg',
     heroDesktop: '/saphia-hero-img.jpg',
     profilePhoto: '/saphia-profile-img.jpg',
-    widgetProviderId: '21',
-    secondWidgetProviderId: '29',
+    widgetProviderId: '29',
+    secondWidgetProviderId: '21',
     locations: [
-      { name: 'Thoday Street', providerId: '21' },
-      { name: 'Cromwell Road', providerId: '29' },
+      { name: 'Thoday Street', providerId: '29' },
+      { name: 'Cromwell Road', providerId: '21' },
     ],
     treatmentOptions: [
       { name: 'Deep Tissue Massage', serviceId: '5' },
