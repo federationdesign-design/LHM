@@ -9,6 +9,8 @@ import Footer from './Footer';
 import Testimonials from './components/Testimonials/Testimonials';
 import type { Location } from './data/locations';
 import FindUsOn from '@/app/components/FindUsOn';
+import DirectBookingButton from '@/app/components/DirectBookingButton';
+import { DIRECT_BOOKING, SBM_BOOKING_URL } from '@/app/data/booking';
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || '';
 
@@ -166,7 +168,7 @@ export default function LocationClient({ location }: { location: Location }) {
           <div className={styles.heroContent} style={{ zIndex: 10 }}>
             <h1 className={styles.heroH1}>{location.h1}</h1>
             <p className={styles.heroSub}>{location.tagline}</p>
-            <a href="#booking-widget" className={styles.heroBookNow}>BOOK NOW ↓</a>
+            <a href={DIRECT_BOOKING ? SBM_BOOKING_URL : '#booking-widget'} className={styles.heroBookNow}>{DIRECT_BOOKING ? 'BOOK NOW' : 'BOOK NOW ↓'}</a>
           </div>
         </div>
 
@@ -216,8 +218,8 @@ export default function LocationClient({ location }: { location: Location }) {
             `}</style>
           </section>
         )}
-        <div id="booking-widget" className={styles.widgetWrapper}>
-          <BookingWidget locationId={location.widgetLocationId} />
+        <div id="booking-widget" className={styles.widgetWrapper} style={DIRECT_BOOKING ? { marginTop: 0 } : undefined}>
+          {DIRECT_BOOKING ? <DirectBookingButton /> : <BookingWidget locationId={location.widgetLocationId} />}
         </div>
         <p style={{ fontSize: '0.8rem', fontWeight: 300, color: '#ffffff', opacity: 0.6, lineHeight: 1.5, textAlign: 'center', maxWidth: 680, margin: '18px auto 0', padding: '0 20px' }}>
           Your treatment is provided by the self-employed therapist named in your booking. Lucy Hall Massage acts as the therapist&rsquo;s disclosed agent, arranging bookings and collecting payment on their behalf.

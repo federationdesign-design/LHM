@@ -11,6 +11,8 @@ import { serviceAvailability } from './data/serviceAvailability';
 import { team } from './data/team';
 import { articles } from './data/articleData';
 import FindUsOn from '@/app/components/FindUsOn';
+import DirectBookingButton from '@/app/components/DirectBookingButton';
+import { DIRECT_BOOKING, SBM_BOOKING_URL } from '@/app/data/booking';
 
 // ── SIMPLYBOOK WIDGET ─────────────────────────────────────────
 function BookingWidget({ service }: { service: Service }) {
@@ -228,7 +230,7 @@ export default function ServiceBookingClient({ service }: { service: Service }) 
             <h1 className={`${styles.heroH1} ${styles.heroH1Treatment}`}>{service.h1}</h1>
             <p className={styles.heroSub}>{service.tagline}</p>
             <hr className={styles.heroRule} />
-            <a href="#booking-widget" className={styles.heroBookNow}>BOOK NOW ↓</a>
+            <a href={DIRECT_BOOKING ? SBM_BOOKING_URL : '#booking-widget'} className={styles.heroBookNow}>{DIRECT_BOOKING ? 'BOOK NOW' : 'BOOK NOW ↓'}</a>
           </div>
         </div>
 
@@ -268,8 +270,8 @@ export default function ServiceBookingClient({ service }: { service: Service }) 
         <ProviderArticleSection service={service} />
 
         {/* WIDGET */}
-        <div id="booking-widget" className={styles.widgetWrapper}>
-          <BookingWidget service={service} />
+        <div id="booking-widget" className={styles.widgetWrapper} style={DIRECT_BOOKING ? { marginTop: 0 } : undefined}>
+          {DIRECT_BOOKING ? <DirectBookingButton /> : <BookingWidget service={service} />}
         </div>
         <p style={{ fontSize: '0.8rem', fontWeight: 300, color: '#ffffff', opacity: 0.6, lineHeight: 1.5, textAlign: 'center', maxWidth: 680, margin: '18px auto 0', padding: '0 20px' }}>
           Your treatment is provided by the self-employed therapist named in your booking. Lucy Hall Massage acts as the therapist&rsquo;s disclosed agent, arranging bookings and collecting payment on their behalf.

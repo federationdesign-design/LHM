@@ -13,6 +13,8 @@ import CorporateFooter from './CorporateFooter';
 import SecondaryEnquiryModal from './corporate/components/SecondaryEnquiryModal';
 import { corporateTestimonials } from './components/Testimonials/corporate-testimonials-data';
 import Breadcrumbs from './components/Breadcrumbs/Breadcrumbs';
+import DirectBookingButton from '@/app/components/DirectBookingButton';
+import { DIRECT_BOOKING, SBM_BOOKING_URL } from '@/app/data/booking';
 
 // ── BOOKING WIDGET ────────────────────────────────────────────────────────────
 function BookingWidget({ providerId }: { providerId: string }) {
@@ -140,7 +142,7 @@ export default function TeamClient({ member, variant = 'private' }: { member: Te
             {isCorp ? (
               <a href="#" onClick={(e) => { e.preventDefault(); setModalOpen(true); }} className={styles.heroBookNow}>Enquire about your team</a>
             ) : (
-              <a href="#booking-widget" className={styles.heroBookNow}>BOOK NOW ↓</a>
+              <a href={DIRECT_BOOKING ? SBM_BOOKING_URL : '#booking-widget'} className={styles.heroBookNow}>{DIRECT_BOOKING ? 'BOOK NOW' : 'BOOK NOW ↓'}</a>
             )}
           </div>
         </div>
@@ -193,7 +195,7 @@ export default function TeamClient({ member, variant = 'private' }: { member: Te
         {/* BOOKING WIDGET - hidden for team members without a widget ID, and on corporate variant */}
         {!isCorp && member.widgetProviderId && (
           <div id="booking-widget" className={styles.widgetWrapper} style={{ marginTop: 0 }}>
-            {member.secondWidgetProviderId
+            {DIRECT_BOOKING ? <DirectBookingButton /> : member.secondWidgetProviderId
               ? <LocationToggleWidget providerId={member.widgetProviderId} secondProviderId={member.secondWidgetProviderId} />
               : <BookingWidget providerId={member.widgetProviderId} />}
           </div>
