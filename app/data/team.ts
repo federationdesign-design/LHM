@@ -28,7 +28,7 @@ export const team: Record<string, TeamMember> = {
       'Saphia holds a Level 3 qualification in Massage Therapy and a qualification in Performance Massage. She is currently furthering her training by studying towards her Level 4 qualification in Sports Massage Therapy.',
       'Saphia is fully insured by the Federation of Holistic Therapists (FHT) and takes a hands-on, tailored approach to treatment, helping clients reduce tension, improve mobility, and support long-term wellbeing.',
     ],
-    treatments: ['Deep Tissue Massage', 'Sports Massage'],
+    treatments: ['Deep Tissue Massage', 'Sports Massage', 'Swedish Massage', 'Relaxation Massage', 'Pregnancy Massage'],
     location: 'Cromwell Road, Cambridge',
     heroColor: '#2a2a2a',
     heroMobile: '/saphia-hero-img.jpg',
