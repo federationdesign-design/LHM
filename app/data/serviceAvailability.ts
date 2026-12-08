@@ -27,5 +27,5 @@ export const serviceAvailability: Record<string, string[]> = {
   'indian-head-massage':  ['2'],        // Thoday only (Antonia) — service ID 9
   'hot-stone-massage':    ['2'],        // Thoday only (Antonia) — service ID 26
   'cupping':              ['2'],        // Thoday only (Orla)    — service ID 24
-  // 'sports-therapy' — intentionally omitted; falls through to legacy widgetLocation
+  'sports-therapy':       ['2'],        // Thoday only (Orla, Ellie) - service ID 16
 };
